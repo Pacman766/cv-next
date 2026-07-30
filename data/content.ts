@@ -32,7 +32,7 @@ const content: CVData = {
   },
   about: {
     heading: 'A frontend developer who cares about the seams.',
-    lead: 'I build scalable, high-performance web applications using JavaScript (ES6+), TypeScript, React, Next.js, Vue and Java. Most of my time is spent in the messy middle — component architecture, state management, API integration, and the small performance details that decide whether a product feels solid or sluggish.',
+    lead: 'I build scalable, high-performance web applications using JavaScript (ES6+), TypeScript, React, Next.js, Vue and Java. I expertly manage internal front-end logic — from component architecture and state management to API integration. Believing that product reliability lies in the details, I deeply optimize the performance of every solution.',
     points: [
       '**Component-driven.** Reusable UI patterns, modular architecture, design-system thinking.',
       '**State & data.** Redux Toolkit, RTK Query, Context API, TanStack Query, Apollo.',
