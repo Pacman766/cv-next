@@ -3,7 +3,7 @@ import type { CVData } from './types';
 const content: CVData = {
   profile: {
     name: 'Viktor Kondratsiuk',
-    role: 'Web Developer',
+    role: 'Frontend Developer',
     location: 'Minsk, Belarus',
     email: '3334976@gmail.com',
     phone: '+375 29 766 04 37',
@@ -12,7 +12,7 @@ const content: CVData = {
     github: 'Pacman766',
     photo: '/uploads/VIK.jpg',
     available: true,
-    availabilityNote: 'Available for new opportunities',
+    availabilityNote: 'Open to remote, hybrid or on-site — worldwide',
     cvFile: '/resume',
   },
   hero: {
@@ -22,12 +22,12 @@ const content: CVData = {
       'web applications.',
     ],
     subtitle:
-      'Web Developer with **4 years** of experience crafting high-performance frontends with JavaScript, TypeScript, React/Next.js and Vue — currently helping a banking-sector EDMS scale at [Isida-Informatica](#experience).',
+      'Frontend Developer with **4+ years** of experience crafting high-performance frontends with JavaScript, TypeScript, React/Next.js and Vue — currently helping a banking-sector EDMS scale at [Isida-Informatica](#experience).',
     stats: [
-      { num: '4', label: ['Years building', 'for production'] },
-      { num: '15+', label: ['Modern frameworks', '& tools'] },
+      { num: '4+', label: ['Years building', 'for production'] },
       { num: 'EDMS', label: ['Banking-sector', 'at scale'] },
-      { num: 'Minsk', label: ['Belarus', '(remote-friendly)'] },
+      { num: 'B2', label: ['English —', 'fluent in writing'] },
+      { num: 'Remote', label: ['Worldwide,', 'or relocation'] },
     ],
   },
   about: {
@@ -72,33 +72,25 @@ const content: CVData = {
         items: [
           'HTML5, CSS, SCSS/SASS, CSS Modules',
           'Tailwind, Styled Components',
-          'Material UI, Ant Design, Bootstrap, Vuetify',
+          'Material UI, Ant Design, Vuetify · Figma',
         ],
       },
       {
         title: 'Build & quality',
-        items: ['Vite, Webpack, Babel', 'ESLint, Prettier', 'Vitest, Playwright, Cypress'],
-      },
-      {
-        title: 'Backend & infra',
         items: [
-          'Java EE — REST, MVC, JPA, Hibernate',
-          'Tomcat, WildFly',
-          'MySQL, PostgreSQL, Oracle SQL',
-          'Git, GitHub, SVN · TeamCity',
+          'Vite, Webpack',
+          'ESLint, Prettier',
+          'Vitest, Playwright, Cypress',
+          'Git · TeamCity (CI/CD)',
         ],
       },
       {
-        title: 'Headless CMS',
-        items: ['Strapi (v4 / v5)', 'Payload', 'StoryBlok-Payload migration'],
-      },
-      {
-        title: 'Tools & environment',
+        title: 'Backend & CMS',
         items: [
-          'Figma, Photoshop',
-          'VS Code, Cursor, Zed, IntelliJ IDEA',
-          'YouTrack · Windows / Linux (Ubuntu)',
-          'Claude, GPT (Codex), Gemini',
+          'Java EE — REST, MVC, JPA, Hibernate',
+          'Tomcat, WildFly',
+          'PostgreSQL, MySQL, Oracle SQL',
+          'Payload CMS v3, Strapi (v4 / v5)',
         ],
       },
     ],
@@ -115,9 +107,9 @@ const content: CVData = {
         summary:
           'Lead development and optimization of core EDMS modules for the banking sector — scalability, security, and high performance.',
         bullets: [
-          'Implemented Scan Session and Advanced Search Session modules serving banking-sector users.',
-          'Refactored a legacy frontend codebase to modern ES6+ and modular architecture; introduced React, Next.js, TypeScript and reusable UI patterns.',
-          'Established state-management patterns (Redux Toolkit, RTK Query, Context API) and code-quality tooling (ESLint, Prettier).',
+          'Built the Scan Session and Advanced Search modules, shipped to **10+ banking clients** running 500—4,000 end users per deployment.',
+          'Refactored **~6,000 lines** of legacy frontend to modern ES6+ and a modular architecture; introduced React, Next.js, TypeScript and reusable UI patterns.',
+          'Established state-management patterns (Redux Toolkit, RTK Query, Context API) and code-quality tooling (ESLint, Prettier); mentor a junior developer through code review and pairing.',
         ],
         chips: [
           'TypeScript',
@@ -155,6 +147,7 @@ const content: CVData = {
         when: 'Jan 2025 — Mar 2025',
         role: 'Middle Web Developer',
         lead: 'A Chrome-like document scanning module with zoom, rotation, fit-to-height/width, and page deletion. Synchronized scrolling and selection between sidebar and main viewer via Intersection Observer. A Chrome extension paired with a companion desktop app bridged the web session to the scanner hardware — a browser can\'t access devices directly, so commands flowed through the extension into the desktop app and scanned pages streamed back into the session in real time.',
+        resumeLead: 'A document-scanning module with zoom, rotation, fit-to-page and page deletion, plus scroll and selection synced between sidebar and viewer. Since a browser cannot reach scanner hardware directly, a Chrome extension paired with a companion desktop app bridged the session to the device and streamed scanned pages back in real time.',
         did: [
           'Designed the full scanning workflow with persistent state via React Hooks & Context API.',
           'Built advanced manipulation (zoom, rotate, delete, fit) with optimized re-renders via `React.memo` and `useCallback`.',
@@ -170,6 +163,7 @@ const content: CVData = {
         when: 'Apr 2024 — May 2024',
         role: 'Middle Web Developer',
         lead: 'A comprehensive search inside the EDMS that lets users build fully customized queries on flexible criteria. Each field is generated dynamically based on document class, user role, access permissions, and search-form context (resolution issuance, mailing, archiving, etc.). Users construct SQL-like queries with _contains / starts with / does not include / and / or / except_, save and load templates, merge results, and navigate search history.',
+        resumeLead: 'A query builder inside the EDMS where every field is generated dynamically from document class, user role, access rights and form context. Users compose SQL-like queries with _contains / starts with / and / or / except_, save and reuse templates, merge results and revisit search history.',
         did: [
           'Refactored and optimized the existing search engine for speed, scalability, and maintainability.',
           'Dynamic field generation based on document class, role, and access rights.',
@@ -185,6 +179,7 @@ const content: CVData = {
         when: 'Apr 2023 — May 2023',
         role: 'Junior Web Developer',
         lead: 'A dynamic linking module with access control, context-aware UI rendering, and robust link management — clipboard integration for quick copy-paste, permission enforcement for secure operations, and tools for moving/deleting links to streamline document workflows.',
+        resumeLead: 'A document-linking module with permission-aware rendering and clipboard integration for quick copy-paste of links. The UI adapts to session type, with tools for moving and deleting links.',
         did: [
           'Clipboard integration for seamless copy-paste of document links with short descriptions and quick-access buttons.',
           'Permission validation before all copy, paste, and rendering actions.',
@@ -201,6 +196,7 @@ const content: CVData = {
         when: '2026',
         role: 'Personal project',
         lead: 'A Turborepo monorepo demonstrating a full headless-CMS migration from Storyblok to Payload CMS v3. A Node script maps Storyblok content models and entries onto typed Payload collections, while a Next.js 16 frontend keeps the Storyblok Visual Editor and webhook-driven ISR. Architectural decisions are recorded as ADRs.',
+        resumeLead: 'A Turborepo monorepo demonstrating a full headless-CMS migration from Storyblok to Payload CMS v3. A Node script maps Storyblok models onto typed Payload collections, while a Next.js 16 frontend keeps the Visual Editor and webhook-driven ISR; trade-offs are recorded as ADRs.',
         did: [
           'Built a migration script mapping Storyblok models to typed Payload collections — Lexical rich text, media, and relations.',
           'Structured as a Turborepo monorepo (web / cms / migration) with npm workspaces.',
@@ -216,6 +212,7 @@ const content: CVData = {
         when: '2026',
         role: 'Personal project',
         lead: 'An end-to-end Next.js 15 + Payload CMS v3 application exploring production headless-commerce patterns: typed collections with access control, a Lexical editor with custom blocks, a Stripe payment flow, and a full automated test suite — all dockerized for local development.',
+        resumeLead: 'A Next.js 15 + Payload CMS v3 app built on production headless-commerce patterns: typed collections with access control, a Lexical editor with custom blocks, a Stripe payment flow, automated tests and Docker.',
         did: [
           'Custom Payload collections with typed access-control rules and a Lexical editor with custom block types.',
           'Stripe payment flow with Vercel Blob storage and Resend transactional email.',
@@ -230,11 +227,30 @@ const content: CVData = {
   },
   education: [
     {
+      name: 'Rolling Scopes School (EPAM)',
+      when: '2021 — 2022',
+      degree: 'JavaScript / Frontend Development',
+    },
+    {
+      name: 'Udemy',
+      when: '2020 — 2022',
+      degree: 'JavaScript, React, Redux · Java',
+    },
+    {
       name: 'Belarusian National Technical University',
-      when: '2005 — 2011',
+      when: '2005 — 2010',
       degree: 'Manager-economist',
     },
   ],
+  earlierCareer: {
+    heading: 'Earlier career',
+    when: '2010 — 2021',
+    lines: [
+      'Logistics Specialist — Mirtransport LTD (2014—2021) · Torgovy Rezerv LTD (2011—2014)',
+      'Manager of Sales — Autolightexpress (2010—2011)',
+    ],
+    note: 'Moved into development in 2021 — Rolling Scopes School and self-study alongside a full-time job, then full-time engineering from April 2022.',
+  },
   languages: [
     { name: 'English', level: 'B2 · Upper-Intermediate', pct: 75 },
     { name: 'Russian', level: 'Native', pct: 100 },
@@ -281,7 +297,7 @@ const content: CVData = {
       printBtnShort: 'Save as PDF',
     },
     footer: {
-      footerCredit: 'Crafted with care · Last updated June 2026',
+      footerCredit: 'Crafted with care · Last updated {date}',
     },
   },
 };

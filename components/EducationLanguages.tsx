@@ -5,7 +5,7 @@ interface EducationLanguagesProps {
 }
 
 export default function EducationLanguages({ data }: EducationLanguagesProps) {
-  const { education, languages, ui } = data;
+  const { education, earlierCareer, languages, ui } = data;
 
   return (
     <section className="section section-edu" id="education">
@@ -23,6 +23,16 @@ export default function EducationLanguages({ data }: EducationLanguagesProps) {
               </div>
             </div>
           ))}
+          <div className="edu-card edu-earlier">
+            <div className="edu-when">{earlierCareer.when}</div>
+            <div className="edu-what">
+              <h3>{earlierCareer.heading}</h3>
+              {earlierCareer.lines.map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+              <p className="edu-earlier-note">{earlierCareer.note}</p>
+            </div>
+          </div>
         </div>
 
         {/* Languages */}

@@ -1,6 +1,7 @@
 import contentRu from '@/data/content-ru';
 import ResumeToolbar from '@/components/ResumeToolbar';
 import { renderInline } from '@/lib/renderInline';
+import { groupRolesByOrg } from '@/lib/groupRoles';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function ResumeRuPage() {
-  const { profile, skills, experience, projects, education, languages, about, ui } = contentRu;
+  const { profile, skills, experience, projects, education, earlierCareer, languages, about, ui } = contentRu;
   const roles = [...experience.roles].reverse();
 
   return (
@@ -93,26 +94,30 @@ export default function ResumeRuPage() {
 
               <section>
                 <h2 className="r-h2">Опыт</h2>
-                {roles.map((role, i) => (
-                  <div key={i} className="r-role">
-                    <div className="r-role-head">
-                      <span className="r-role-title">{role.title}</span>
-                      <span className="r-role-when">{role.when}</span>
-                    </div>
-                    <div className="r-role-org">{role.org}</div>
-                    <div className="r-role-stack">{role.stack}</div>
-                    <p
-                      className="r-role-summary"
-                      dangerouslySetInnerHTML={{ __html: renderInline(role.summary) }}
-                    />
-                    <ul className="r-bullets">
-                      {role.bullets.slice(0, 3).map((bullet, j) => (
-                        <li
-                          key={j}
-                          dangerouslySetInnerHTML={{ __html: renderInline(bullet) }}
+                {groupRolesByOrg(roles).map((group, gi) => (
+                  <div key={gi} className="r-company">
+                    <div className="r-company-org">{group.org}</div>
+                    {group.roles.map((role, i) => (
+                      <div key={i} className="r-role">
+                        <div className="r-role-head">
+                          <span className="r-role-title">{role.title}</span>
+                          <span className="r-role-when">{role.when}</span>
+                        </div>
+                        <div className="r-role-stack">{role.stack}</div>
+                        <p
+                          className="r-role-summary"
+                          dangerouslySetInnerHTML={{ __html: renderInline(role.summary) }}
                         />
-                      ))}
-                    </ul>
+                        <ul className="r-bullets">
+                          {role.bullets.slice(0, 3).map((bullet, j) => (
+                            <li
+                              key={j}
+                              dangerouslySetInnerHTML={{ __html: renderInline(bullet) }}
+                            />
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 ))}
               </section>
@@ -172,29 +177,6 @@ export default function ResumeRuPage() {
           </div>
 
           <section>
-            <h2 className="r-h2">Проекты</h2>
-            <div className="r-proj-cols">
-              {projects.items.map((project, i) => (
-                <div key={i} className="r-project">
-                  <div className="r-project-head">
-                    <span className="r-project-title">{project.title}</span>
-                    <span className="r-project-when">{project.when}</span>
-                  </div>
-                  <p
-                    className="r-project-lead"
-                    dangerouslySetInnerHTML={{ __html: renderInline(project.lead) }}
-                  />
-                  <div className="r-project-stack">
-                    {project.stack.map((s, j) => (
-                      <span key={j}>{s}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section>
             <h2 className="r-h2">Пет-проекты</h2>
             <div className="r-proj-cols">
               {projects.sideItems.map((project, i) => (
@@ -205,7 +187,7 @@ export default function ResumeRuPage() {
                   </div>
                   <p
                     className="r-project-lead"
-                    dangerouslySetInnerHTML={{ __html: renderInline(project.lead) }}
+                    dangerouslySetInnerHTML={{ __html: renderInline(project.resumeLead ?? project.lead) }}
                   />
                   <div className="r-project-stack">
                     {project.stack.map((s, j) => (
@@ -232,6 +214,38 @@ export default function ResumeRuPage() {
             </div>
           </section>
 
+          <section>
+            <h2 className="r-h2">Проекты</h2>
+            <div className="r-proj-cols">
+              {projects.items.map((project, i) => (
+                <div key={i} className="r-project">
+                  <div className="r-project-head">
+                    <span className="r-project-title">{project.title}</span>
+                    <span className="r-project-when">{project.when}</span>
+                  </div>
+                  <p
+                    className="r-project-lead"
+                    dangerouslySetInnerHTML={{ __html: renderInline(project.resumeLead ?? project.lead) }}
+                  />
+                  <div className="r-project-stack">
+                    {project.stack.map((s, j) => (
+                      <span key={j}>{s}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="r-earlier">
+            <h2 className="r-h2">{earlierCareer.heading}</h2>
+            <div className="r-earlier-when">{earlierCareer.when}</div>
+            {earlierCareer.lines.map((line, i) => (
+              <div key={i} className="r-earlier-line">{line}</div>
+            ))}
+            <p className="r-earlier-note">{earlierCareer.note}</p>
+          </section>
+
           <div className="r-foot">
             <span>{profile.name}</span>
             <span>Стр. 2 из 2</span>
@@ -244,6 +258,12 @@ export default function ResumeRuPage() {
 
 const resumeStyles = `
 :root {
+  /* Single source of truth for page geometry — screen preview and print use
+     the exact same box, so what you see is what the PDF contains. */
+  --r-page-w: 210mm;
+  --r-page-h: 297mm;
+  --r-page-pad-y: 13mm;
+  --r-page-pad-x: 14mm;
   --r-ink: #18120c;
   --r-ink-2: #3a3530;
   --r-ink-3: #6e665d;
@@ -296,10 +316,14 @@ body { background: #ffffff !important; }
   display: flex; flex-direction: column; align-items: center; gap: 24px;
 }
 .r-page {
-  width: 210mm;
-  min-height: 297mm;
+  width: var(--r-page-w);
+  height: var(--r-page-h);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: var(--r-paper);
-  padding: 18mm 16mm;
+  padding: var(--r-page-pad-y) var(--r-page-pad-x);
   box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 40px -8px rgba(0,0,0,.12);
   position: relative;
   font-family: var(--r-sans);
@@ -332,7 +356,7 @@ body { background: #ffffff !important; }
 .r-h2 {
   font-family: var(--r-mono); font-size: 8.5pt; font-weight: 500;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--r-accent);
-  margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--r-line);
+  margin-bottom: 7px; padding-bottom: 3px; border-bottom: 1px solid var(--r-line);
 }
 .r-contact-list { list-style: none; }
 .r-contact-list li { font-size: 9.5pt; margin-bottom: 5px; color: var(--r-ink-2); word-break: break-word; }
@@ -342,7 +366,7 @@ body { background: #ffffff !important; }
 .r-skills-block h3 { font-family: var(--r-sans); font-weight: 600; font-size: 9.5pt; color: var(--r-ink); margin-bottom: 4px; }
 .r-skills-block p { font-size: 9pt; color: var(--r-ink-2); line-height: 1.45; }
 .r-lang-list, .r-edu-list { list-style: none; }
-.r-lang-list li, .r-edu-list li { margin-bottom: 8px; font-size: 9.5pt; }
+.r-lang-list li, .r-edu-list li { margin-bottom: 5px; font-size: 9.5pt; }
 .r-lang-name { font-weight: 600; color: var(--r-ink); }
 .r-lang-level { display: block; font-size: 8.5pt; color: var(--r-ink-3); margin-top: 1px; }
 .r-edu-school { font-weight: 600; color: var(--r-ink); display: block; }
@@ -354,25 +378,34 @@ body { background: #ffffff !important; }
 .r-role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 2px; }
 .r-role-title { font-family: var(--r-sans); font-weight: 600; font-size: 11pt; color: var(--r-ink); letter-spacing: -0.005em; }
 .r-role-when { font-family: var(--r-mono); font-size: 8pt; color: var(--r-ink-3); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.r-company { margin-bottom: 14px; }
+.r-company:last-child { margin-bottom: 0; }
+.r-company-org { font-size: 10pt; font-weight: 600; color: var(--r-ink); margin-bottom: 7px; }
+.r-company .r-role { padding-left: 8px; border-left: 1px solid var(--r-line); }
 .r-role-org { font-size: 9.5pt; color: var(--r-ink-2); margin-bottom: 6px; font-style: italic; }
 .r-role-stack { display: inline-block; font-family: var(--r-mono); font-size: 8pt; color: var(--r-accent); letter-spacing: 0.02em; margin-bottom: 6px; }
 .r-role-summary { font-size: 9.5pt; color: var(--r-ink-2); margin-bottom: 3px; }
 .r-bullets { list-style: none; margin-top: 4px; }
 .r-bullets li { position: relative; padding-left: 12px; font-size: 9.5pt; color: var(--r-ink-2); line-height: 1.5; margin-bottom: 3px; }
 .r-bullets li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 1px; background: var(--r-ink-3); }
-.r-project { margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; }
+.r-project { margin-bottom: 4px; page-break-inside: avoid; break-inside: avoid; }
 .r-project:last-child { margin-bottom: 0; }
 .r-project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 2px; }
 .r-project-title { font-family: var(--r-sans); font-weight: 600; font-size: 10.5pt; color: var(--r-ink); }
 .r-project-when { font-family: var(--r-mono); font-size: 8pt; color: var(--r-ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
-.r-project-lead { font-size: 9.5pt; color: var(--r-ink-2); line-height: 1.5; margin-bottom: 5px; }
+.r-project-lead { font-size: 9pt; color: var(--r-ink-2); line-height: 1.38; margin-bottom: 4px; }
 .r-project-stack { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .r-project-stack span { font-family: var(--r-mono); font-size: 7.5pt; padding: 2px 7px; border: 1px solid var(--r-line); border-radius: 4px; color: var(--r-ink-2); }
-.r-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--r-line); display: flex; justify-content: space-between; font-family: var(--r-mono); font-size: 7.5pt; color: var(--r-ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+.r-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--r-line); display: flex; justify-content: space-between; font-family: var(--r-mono); font-size: 7.5pt; color: var(--r-ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.r-earlier { margin-top: 2px; page-break-inside: avoid; break-inside: avoid; }
+.r-earlier-when { font-family: var(--r-mono); font-size: 7.5pt; color: var(--r-ink-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.r-earlier-line { font-size: 9pt; color: var(--r-ink-2); line-height: 1.45; }
+.r-earlier-note { font-size: 8.5pt; color: var(--r-ink-3); line-height: 1.45; margin-top: 4px; }
 
 .r-head-slim { margin-bottom: 14px; }
 .r-head-slim h1 { font-size: 24pt; }
-.r-meta-row { display: flex; gap: 12mm; margin-bottom: 14px; }
+.r-meta-row { display: flex; gap: 12mm; margin-bottom: 10px; }
 .r-meta-row > section { flex: 1; margin-bottom: 0; }
 .r-proj-cols { column-count: 2; column-gap: 8mm; }
 .r-proj-cols > .r-project { break-inside: avoid; -webkit-column-break-inside: avoid; }
@@ -390,25 +423,16 @@ body { background: #ffffff !important; }
   .r-page-wrap { overflow-x: hidden; max-width: 100vw; padding: 16px 0 32px; }
 }
 
-@page { size: A4; margin: 10mm 14mm; }
+/* Margins live on .r-page, not on @page — otherwise the printed box and the
+   previewed box have different content areas and the two drift apart. */
+@page { size: A4; margin: 0; }
 @media print {
   html, body { background: white !important; }
   .r-toolbar { display: none !important; }
   .r-page-wrap { padding: 0; gap: 0; display: block; }
-  .r-page { box-shadow: none; margin: 0; padding: 0; width: auto; min-height: 0; page-break-after: auto; }
-  .r-head { page-break-after: avoid; break-after: avoid; margin-bottom: 12px; padding-bottom: 10px; }
-  .r-h2 { page-break-after: avoid; break-after: avoid; margin-bottom: 6px; padding-bottom: 3px; }
-  .r-role, .r-project, .r-skills-block, .r-edu-list li { page-break-inside: avoid; break-inside: avoid; }
+  /* Geometry, type scale and spacing are deliberately NOT overridden here.
+     Print inherits the screen rules so the preview stays truthful. */
+  .r-page { box-shadow: none; margin: 0; }
   .r-page-2 { page-break-before: always; break-before: page; }
-  .r-foot { display: none; }
-  body { font-size: 10pt; }
-  .r-head-left h1 { font-size: 28pt; }
-  .r-grid { gap: 10mm; }
-  .r-col-left > section, .r-col-right > section { margin-bottom: 10px; }
-  .r-skills-block { margin-bottom: 5px; }
-  .r-role { margin-bottom: 9px; }
-  .r-project { margin-bottom: 4px; }
-  .r-project-lead { margin-bottom: 3px; }
-  .r-project-stack { margin-top: 3px; }
 }
 `;

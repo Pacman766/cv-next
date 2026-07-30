@@ -39,6 +39,9 @@ export interface Project {
   when: string;
   role: string;
   lead: string;
+  /** Condensed version of `lead` for the A4 resume, where space is fixed.
+   *  Falls back to `lead` when absent. */
+  resumeLead?: string;
   did: string[];
   stack: string[];
   repo?: string;
@@ -49,6 +52,13 @@ export interface EducationItem {
   name: string;
   when: string;
   degree: string;
+}
+
+export interface EarlierCareer {
+  heading: string;
+  when: string;
+  lines: string[];
+  note: string;
 }
 
 export interface Language {
@@ -85,6 +95,7 @@ export interface CVData {
     sideItems: Project[];
   };
   education: EducationItem[];
+  earlierCareer: EarlierCareer;
   languages: Language[];
   contact: {
     heading: string;

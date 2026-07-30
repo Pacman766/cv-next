@@ -98,7 +98,15 @@ export default function Contact({ data }: ContactProps) {
       <footer className="footer">
         <div className="footer-row">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>{ui.footer.footerCredit}</span>
+          <span>
+            {ui.footer.footerCredit.replace(
+              '{date}',
+              new Date().toLocaleDateString(profile.cvFile.startsWith('/ru') ? 'ru-RU' : 'en-US', {
+                month: 'long',
+                year: 'numeric',
+              })
+            )}
+          </span>
         </div>
       </footer>
     </>
