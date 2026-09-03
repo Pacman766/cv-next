@@ -31,7 +31,7 @@ export default function ResumeRuPage() {
               <div
                 className="r-head-tag"
                 dangerouslySetInnerHTML={{
-                  __html: `${profile.role} · <strong>4+ года</strong> · JavaScript, TypeScript, React/Next.js, Vue`,
+                  __html: `${profile.role} · <strong>4.5 года</strong> · JavaScript, TypeScript, React/Next.js, Vue`,
                 }}
               />
             </div>
@@ -177,45 +177,7 @@ export default function ResumeRuPage() {
           </div>
 
           <section>
-            <h2 className="r-h2">Пет-проекты</h2>
-            <div className="r-proj-cols">
-              {projects.sideItems.map((project, i) => (
-                <div key={i} className="r-project">
-                  <div className="r-project-head">
-                    <span className="r-project-title">{project.title}</span>
-                    <span className="r-project-when">{project.when}</span>
-                  </div>
-                  <p
-                    className="r-project-lead"
-                    dangerouslySetInnerHTML={{ __html: renderInline(project.resumeLead ?? project.lead) }}
-                  />
-                  <div className="r-project-stack">
-                    {project.stack.map((s, j) => (
-                      <span key={j}>{s}</span>
-                    ))}
-                  </div>
-                  {(project.repo || project.demo) && (
-                    <div className="r-project-links">
-                      {project.repo && (
-                        <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                          GitHub
-                        </a>
-                      )}
-                      {project.repo && project.demo && <span className="r-link-sep">·</span>}
-                      {project.demo && (
-                        <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                          Demo
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="r-h2">Проекты</h2>
+            <h2 className="r-h2">Продакшн-проекты</h2>
             <div className="r-proj-cols">
               {projects.items.map((project, i) => (
                 <div key={i} className="r-project">
@@ -409,10 +371,6 @@ body { background: #ffffff !important; }
 .r-meta-row > section { flex: 1; margin-bottom: 0; }
 .r-proj-cols { column-count: 2; column-gap: 8mm; }
 .r-proj-cols > .r-project { break-inside: avoid; -webkit-column-break-inside: avoid; }
-.r-project-links { margin-top: 5px; font-family: var(--r-mono); font-size: 8pt; letter-spacing: 0.04em; }
-.r-project-links a { color: var(--r-accent); text-decoration: none; font-weight: 500; }
-.r-project-links a:hover { text-decoration: underline; }
-.r-link-sep { color: var(--r-ink-3); margin: 0 6px; }
 
 .btn-short { display: none; }
 @media (max-width: 600px) {

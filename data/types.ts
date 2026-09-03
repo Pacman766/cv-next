@@ -44,8 +44,6 @@ export interface Project {
   resumeLead?: string;
   did: string[];
   stack: string[];
-  repo?: string;
-  demo?: string;
 }
 
 export interface EducationItem {
@@ -91,8 +89,6 @@ export interface CVData {
   projects: {
     heading: string;
     items: Project[];
-    sideHeading: string;
-    sideItems: Project[];
   };
   education: EducationItem[];
   earlierCareer: EarlierCareer;

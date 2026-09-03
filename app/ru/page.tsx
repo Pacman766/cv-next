@@ -14,7 +14,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Виктор Кондратюк — Веб-разработчик',
   description:
-    'Виктор Кондратюк — Веб-разработчик с 4 годами опыта в JavaScript, TypeScript, React/Next.js и Vue. Открыт к новым предложениям.',
+    'Виктор Кондратюк — Веб-разработчик с 4.5 годами опыта в JavaScript, TypeScript, React/Next.js и Vue. Открыт к новым предложениям.',
 };
 
 export default function RuPage() {

@@ -22,9 +22,9 @@ const contentRu: CVData = {
       'веб-приложения.',
     ],
     subtitle:
-      'Frontend-разработчик с **4+ годами** опыта создания высокопроизводительных фронтендов на JavaScript, TypeScript, React/Next.js и Vue — сейчас помогаю масштабировать банковскую СЭД в [Isida-Informatica](#experience).',
+      'Frontend-разработчик с **4.5 годами** опыта создания высокопроизводительных фронтендов на JavaScript, TypeScript, React/Next.js и Vue — сейчас помогаю масштабировать банковскую СЭД в [Isida-Informatica](#experience).',
     stats: [
-      { num: '4+', label: ['Года в', 'продакшне'] },
+      { num: '4.5', label: ['Года в', 'продакшне'] },
       { num: 'СЭД', label: ['Банковский сектор', 'в промышленных масштабах'] },
       { num: 'B2', label: ['Английский —', 'свободная переписка'] },
       { num: 'Remote', label: ['Любые страны,', 'или релокация'] },
@@ -140,7 +140,7 @@ const contentRu: CVData = {
     ],
   },
   projects: {
-    heading: 'Три модуля, которыми горжусь.',
+    heading: 'Три продакшн-модуля, которыми горжусь.',
     items: [
       {
         title: 'Сессия сканирования',
@@ -187,41 +187,6 @@ const contentRu: CVData = {
           'Перемещение и удаление связей внутри сессий для лучшей организации.',
         ],
         stack: ['JavaScript', 'Vue.js', 'Java', 'REST API'],
-      },
-    ],
-    sideHeading: 'Пет-проекты, в свободное время.',
-    sideItems: [
-      {
-        title: 'Storyblok to Payload Migration',
-        when: '2026',
-        role: 'Личный проект',
-        lead: 'Монорепозиторий на Turborepo, демонстрирующий полную миграцию headless-CMS со Storyblok на Payload CMS v3. Node-скрипт сопоставляет контент-модели и записи Storyblok с типизированными коллекциями Payload, а фронтенд на Next.js 16 сохраняет Visual Editor Storyblok и ISR по вебхукам. Архитектурные решения зафиксированы в ADR.',
-        resumeLead: 'Монорепозиторий на Turborepo с полной миграцией headless-CMS со Storyblok на Payload CMS v3. Node-скрипт сопоставляет модели Storyblok с типизированными коллекциями Payload, фронтенд на Next.js 16 сохраняет Visual Editor и ISR по вебхукам; компромиссы зафиксированы в ADR.',
-        did: [
-          'Скрипт миграции с маппингом моделей Storyblok на типизированные коллекции Payload — Lexical rich text, медиа, связи.',
-          'Структура монорепозитория на Turborepo (web / cms / migration) с npm workspaces.',
-          'Фронтенд на Next.js 16 (App Router) с интеграцией Visual Editor Storyblok и ревалидацией ISR по вебхукам.',
-          'Ключевые компромиссы задокументированы в виде ADR.',
-        ],
-        stack: ['Next.js 16', 'TypeScript', 'Payload CMS v3', 'Storyblok', 'PostgreSQL', 'Turborepo', 'Node.js'],
-        repo: 'https://github.com/Pacman766/storyblok-payload-migration',
-        demo: 'https://storyblok-payload-migration.vercel.app',
-      },
-      {
-        title: 'Chainline',
-        when: '2026',
-        role: 'Личный проект',
-        lead: 'End-to-end приложение на Next.js 15 + Payload CMS v3, исследующее продакшен-паттерны headless-коммерции: типизированные коллекции с контролем доступа, Lexical-редактор с кастомными блоками, оплата через Stripe и полный набор автотестов — всё в Docker для локальной разработки.',
-        resumeLead: 'Приложение на Next.js 15 + Payload CMS v3 с продакшен-паттернами headless-коммерции: типизированные коллекции с контролем доступа, Lexical-редактор с кастомными блоками, оплата через Stripe, автотесты и Docker.',
-        did: [
-          'Кастомные коллекции Payload с типизированными правилами доступа и Lexical-редактор с кастомными блоками.',
-          'Оплата через Stripe с хранением в Vercel Blob и транзакционными письмами через Resend.',
-          'Полное покрытие: интеграционные тесты Vitest + E2E на Playwright.',
-          'Локальное окружение в Docker через docker-compose.',
-        ],
-        stack: ['Next.js 15', 'React 19', 'TypeScript', 'Payload CMS v3', 'Stripe', 'PostgreSQL', 'Tailwind', 'Playwright', 'Vitest', 'Docker'],
-        repo: 'https://github.com/Pacman766/chainline',
-        demo: 'https://payload-start-seven.vercel.app',
       },
     ],
   },
@@ -276,7 +241,7 @@ const contentRu: CVData = {
       kickerAbout: '01 — О себе',
       kickerSkills: '02 — Навыки',
       kickerExperience: '03 — Опыт',
-      kickerProjects: '04 — Проекты',
+      kickerProjects: '04 — Продакшн-проекты',
       kickerEducation: '05 — Образование',
       kickerLanguages: '06 — Языки',
       kickerContact: '07 — Контакты',

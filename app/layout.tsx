@@ -41,11 +41,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Viktor Kondratsiuk — Web Developer',
   description:
-    'Viktor Kondratsiuk — Web Developer with 4 years of experience in JavaScript, TypeScript, React/Next.js and Vue. Available for new opportunities.',
+    'Viktor Kondratsiuk — Web Developer with 4.5 years of experience in JavaScript, TypeScript, React/Next.js and Vue. Available for new opportunities.',
   openGraph: {
     title: 'Viktor Kondratsiuk — Web Developer',
     description:
-      'Web Developer with 4 years of experience crafting high-performance frontends with JavaScript, TypeScript, React/Next.js and Vue.',
+      'Web Developer with 4.5 years of experience crafting high-performance frontends with JavaScript, TypeScript, React/Next.js and Vue.',
     type: 'website',
     images: ['/uploads/VIK.jpg'],
   },

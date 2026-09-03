@@ -22,9 +22,9 @@ const content: CVData = {
       'web applications.',
     ],
     subtitle:
-      'Frontend Developer with **4+ years** of experience crafting high-performance frontends with JavaScript, TypeScript, React/Next.js and Vue — currently helping a banking-sector EDMS scale at [Isida-Informatica](#experience).',
+      'Frontend Developer with **4.5 years** of experience crafting high-performance frontends with JavaScript, TypeScript, React/Next.js and Vue — currently helping a banking-sector EDMS scale at [Isida-Informatica](#experience).',
     stats: [
-      { num: '4+', label: ['Years building', 'for production'] },
+      { num: '4.5', label: ['Years building', 'for production'] },
       { num: 'EDMS', label: ['Banking-sector', 'at scale'] },
       { num: 'B2', label: ['English —', 'fluent in writing'] },
       { num: 'Remote', label: ['Worldwide,', 'or relocation'] },
@@ -140,7 +140,7 @@ const content: CVData = {
     ],
   },
   projects: {
-    heading: "Three modules I'm proud of.",
+    heading: "Three production modules I'm proud of.",
     items: [
       {
         title: 'Scan Session',
@@ -189,41 +189,6 @@ const content: CVData = {
         stack: ['JavaScript', 'Vue.js', 'Java', 'REST API'],
       },
     ],
-    sideHeading: 'Side projects, built on my own time.',
-    sideItems: [
-      {
-        title: 'Storyblok to Payload Migration',
-        when: '2026',
-        role: 'Personal project',
-        lead: 'A Turborepo monorepo demonstrating a full headless-CMS migration from Storyblok to Payload CMS v3. A Node script maps Storyblok content models and entries onto typed Payload collections, while a Next.js 16 frontend keeps the Storyblok Visual Editor and webhook-driven ISR. Architectural decisions are recorded as ADRs.',
-        resumeLead: 'A Turborepo monorepo demonstrating a full headless-CMS migration from Storyblok to Payload CMS v3. A Node script maps Storyblok models onto typed Payload collections, while a Next.js 16 frontend keeps the Visual Editor and webhook-driven ISR; trade-offs are recorded as ADRs.',
-        did: [
-          'Built a migration script mapping Storyblok models to typed Payload collections — Lexical rich text, media, and relations.',
-          'Structured as a Turborepo monorepo (web / cms / migration) with npm workspaces.',
-          'Next.js 16 App Router frontend with Storyblok Visual Editor and webhook-based ISR revalidation.',
-          'Documented key trade-offs as ADRs.',
-        ],
-        stack: ['Next.js 16', 'TypeScript', 'Payload CMS v3', 'Storyblok', 'PostgreSQL', 'Turborepo', 'Node.js'],
-        repo: 'https://github.com/Pacman766/storyblok-payload-migration',
-        demo: 'https://storyblok-payload-migration.vercel.app',
-      },
-      {
-        title: 'Chainline',
-        when: '2026',
-        role: 'Personal project',
-        lead: 'An end-to-end Next.js 15 + Payload CMS v3 application exploring production headless-commerce patterns: typed collections with access control, a Lexical editor with custom blocks, a Stripe payment flow, and a full automated test suite — all dockerized for local development.',
-        resumeLead: 'A Next.js 15 + Payload CMS v3 app built on production headless-commerce patterns: typed collections with access control, a Lexical editor with custom blocks, a Stripe payment flow, automated tests and Docker.',
-        did: [
-          'Custom Payload collections with typed access-control rules and a Lexical editor with custom block types.',
-          'Stripe payment flow with Vercel Blob storage and Resend transactional email.',
-          'Full coverage: Vitest integration tests + Playwright E2E.',
-          'Dockerized local environment via docker-compose.',
-        ],
-        stack: ['Next.js 15', 'React 19', 'TypeScript', 'Payload CMS v3', 'Stripe', 'PostgreSQL', 'Tailwind', 'Playwright', 'Vitest', 'Docker'],
-        repo: 'https://github.com/Pacman766/chainline',
-        demo: 'https://payload-start-seven.vercel.app',
-      },
-    ],
   },
   education: [
     {
@@ -269,14 +234,14 @@ const content: CVData = {
       navContact: 'Contact',
     },
     hero: {
-      ctaWork: 'See selected work',
+      ctaWork: 'See production work',
       ctaContact: 'Get in touch',
     },
     kickers: {
       kickerAbout: '01 — About',
       kickerSkills: '02 — Skills',
       kickerExperience: '03 — Experience',
-      kickerProjects: '04 — Selected projects',
+      kickerProjects: '04 — Production projects',
       kickerEducation: '05 — Education',
       kickerLanguages: '06 — Languages',
       kickerContact: '07 — Contact',
