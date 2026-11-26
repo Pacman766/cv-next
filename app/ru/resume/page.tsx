@@ -31,7 +31,7 @@ export default function ResumeRuPage() {
               <div
                 className="r-head-tag"
                 dangerouslySetInnerHTML={{
-                  __html: `${profile.role} · <strong>4.5 года</strong> · JavaScript, TypeScript, React/Next.js, Vue`,
+                  __html: `${profile.role} · <strong>5 лет</strong> · JavaScript, TypeScript, React/Next.js, Vue`,
                 }}
               />
             </div>
